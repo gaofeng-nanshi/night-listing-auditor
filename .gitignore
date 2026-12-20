@@ -1,0 +1,5 @@
+node_modules/
+.omega/
+runs/state/
+runs/*.log
+.env

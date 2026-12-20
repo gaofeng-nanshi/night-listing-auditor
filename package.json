@@ -1,0 +1,21 @@
+{
+  "name": "night-listing-auditor",
+  "version": "1.0.0",
+  "description": "Two Omega agents audit e-commerce listings overnight and leave a morning report. Crash-safe, resumable, no API key required.",
+  "type": "module",
+  "main": "src/run.mjs",
+  "scripts": {
+    "start": "node src/run.mjs",
+    "demo": "node src/run.mjs --cycles 1 --per-item-ms 120 --fresh",
+    "night": "node src/run.mjs --hours 6 --interval-sec 900",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": ["omega", "agents", "night-shift", "ecommerce", "audit"],
+  "license": "MIT",
+  "engines": { "node": ">=22.18.0" },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.8.0",
+    "@future-agi/omega-memory": "^1.8.0",
+    "@future-agi/omega-sdk": "^1.8.0"
+  }
+}
