@@ -66,7 +66,7 @@ export function auditMaterial(listing) {
         "Verify the true composition with the supplier; if it cannot be verified, delist and replace the product."));
     }
   }
-  const percents = [...material.matchAll(/(\d+(?:\.\d+)?)\s*%/g)].map((m) => Number(m[1]));
+  const percents = [...material.matchAll(/([0-9]+(?:\.[0-9]+)?)%/g)].map((m) => Number(m[1]));
   if (percents.length) {
     const sum = percents.reduce((a, b) => a + b, 0);
     if (Math.abs(sum - 100) > 0.5) {
