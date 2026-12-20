@@ -1,0 +1,41 @@
+=== run 1: killed with kill -9 mid-batch ===
+[2026-12-20T05:59:14.801Z] night shift started (cycle=0 nextIndex=0 totalAudited=0)
+[2026-12-20T05:59:14.831Z] omega: harness started, society roster = scanner, reporter
+[2026-12-20T05:59:14.831Z] cycle 1: auditing catalog of 24 listings from index 0
+[2026-12-20T05:59:14.847Z] scanner: SKU-001 audited, 0 finding(s)
+[2026-12-20T05:59:15.259Z] scanner: SKU-002 audited, 0 finding(s)
+[2026-12-20T05:59:15.679Z] scanner: SKU-003 audited, 0 finding(s)
+[2026-12-20T05:59:16.091Z] scanner: SKU-004 audited, 0 finding(s)
+
+=== run 2: restarted, resumed from checkpoint ===
+[2026-12-20T05:59:20.902Z] night shift RESUMED from checkpoint (cycle=0 nextIndex=4 totalAudited=4)
+[2026-12-20T05:59:20.943Z] omega: harness started, society roster = scanner, reporter
+[2026-12-20T05:59:20.944Z] cycle 1: auditing catalog of 24 listings from index 4
+[2026-12-20T05:59:20.969Z] scanner: SKU-005 audited, 0 finding(s)
+[2026-12-20T05:59:21.181Z] scanner: SKU-006 audited, 1 finding(s) [material-absurd]
+[2026-12-20T05:59:21.395Z] scanner: SKU-007 audited, 1 finding(s) [material-absurd]
+[2026-12-20T05:59:21.613Z] scanner: SKU-008 audited, 1 finding(s) [material-absurd]
+[2026-12-20T05:59:21.832Z] scanner: SKU-009 audited, 0 finding(s)
+[2026-12-20T05:59:22.045Z] scanner: SKU-010 audited, 1 finding(s) [size-table-missing]
+[2026-12-20T05:59:22.455Z] cycle 1: progress 10/24
+[2026-12-20T05:59:22.463Z] scanner: SKU-011 audited, 1 finding(s) [price-markup-extreme]
+[2026-12-20T05:59:22.683Z] scanner: SKU-012 audited, 1 finding(s) [price-margin-thin]
+[2026-12-20T05:59:22.903Z] scanner: SKU-013 audited, 1 finding(s) [title-too-short]
+[2026-12-20T05:59:23.118Z] scanner: SKU-014 audited, 1 finding(s) [title-repeated-word]
+[2026-12-20T05:59:23.335Z] scanner: SKU-015 audited, 0 finding(s)
+[2026-12-20T05:59:23.548Z] scanner: SKU-016 audited, 0 finding(s)
+[2026-12-20T05:59:23.909Z] cycle 1: progress 16/24
+[2026-12-20T05:59:23.916Z] scanner: SKU-017 audited, 0 finding(s)
+[2026-12-20T05:59:24.134Z] scanner: SKU-018 audited, 1 finding(s) [material-absurd]
+[2026-12-20T05:59:24.360Z] scanner: SKU-019 audited, 0 finding(s)
+[2026-12-20T05:59:24.578Z] scanner: SKU-020 audited, 1 finding(s) [price-below-cost]
+[2026-12-20T05:59:24.795Z] scanner: SKU-021 audited, 0 finding(s)
+[2026-12-20T05:59:25.020Z] scanner: SKU-022 audited, 1 finding(s) [material-percent-sum]
+[2026-12-20T05:59:25.285Z] cycle 1: progress 22/24
+[2026-12-20T05:59:25.292Z] scanner: SKU-023 audited, 1 finding(s) [material-missing]
+[2026-12-20T05:59:25.513Z] scanner: SKU-024 audited, 1 finding(s) [title-brand-term]
+[2026-12-20T05:59:25.810Z] cycle 1: progress 24/24
+[2026-12-20T05:59:25.997Z] reporter: morning report -> /home/hatch/workspace/night-shift/runs/morning-report.md (verify=passed)
+[2026-12-20T05:59:26.006Z] cycle 1 complete: findings=13 totalAudited=24
+[2026-12-20T05:59:26.029Z] night shift finished: cycles=1 totalAudited=24 findings=13
+[2026-12-20T05:59:26.029Z] morning report: /home/hatch/workspace/night-shift/runs/morning-report.md
