@@ -9,8 +9,9 @@ Kill the process at 3 AM and restart it: it resumes from its checkpoint
 instead of starting over, and no finished work is repeated.
 
 Built for the **Night Shift** hackathon (WeMakeDevs × Sonar × Future AGI):
-build with Tirion, run on Omega, work unattended for at least 6 hours,
-pass the pull-the-plug test.
+run on Omega, work unattended for at least 6 hours, and pass the
+pull-the-plug test. Tirion was installed and tried with local models, but
+no real Tirion build session was completed; see the honest notes below.
 
 ## Why this chore is real
 
@@ -63,6 +64,26 @@ skipped by content hash on later cycles. A recorded run is in
 4/24 listings, resumed, finished at exactly `totalAudited=24` — nothing
 redone, nothing lost.
 
+## Recorded six-hour run
+
+The recorded unattended shift is in
+[`runs/night-shift.log`](runs/night-shift.log), with the resulting
+[`runs/morning-report.md`](runs/morning-report.md):
+
+- Started 2026-12-21 05:26:19 Asia/Shanghai
+  (`2026-12-20T21:26:19.925Z` in the log).
+- Finished 2026-12-21 11:26:20 Asia/Shanghai
+  (`2026-12-21T03:26:20.298Z`), exactly six hours later.
+- Completed 26 audit cycles over the 24-listing catalog and reported
+  13 findings.
+- The host restarted three times during the shift. The crew resumed from
+  the same checkpoint and appended to the same log at 06:36, 08:44 and
+  10:36 Asia/Shanghai; each heartbeat gap was about four minutes. This was
+  therefore not one uninterrupted process, and the `RESUMED from
+  checkpoint` lines are kept in the evidence rather than hidden.
+- The deadline is stored in the checkpoint when the shift starts. A resume
+  continues toward that fixed deadline instead of extending the shift.
+
 ## Architecture
 
 ```
@@ -79,7 +100,7 @@ data/listings.json ──► Scanner agent ──► checkpoint (runs/state/stat
 | `src/state.mjs` | Atomic checkpointing, content hashing, finding dedupe |
 | `src/report.mjs` | Morning report generation |
 | `src/llm.mjs` | *Optional* LLM one-paragraph summary (off without a key) |
-| `src/run.mjs` | Overnight loop: cycles, heartbeat, resume |
+| `src/run.mjs` | Overnight loop: cycles, heartbeat, fixed-deadline resume |
 
 ### How Omega is used (honestly)
 
@@ -109,10 +130,20 @@ optional LLM summary only when the operator provides a key (`.env.example`).
 
 ### Tirion / SonarQube
 
-> **TODO (before submission):** record the Tirion build session here and
-> link the SonarQube Cloud project. `sonar-project.properties` is already
-> in the repo; the quality gate must pass on `main`. This section will be
-> filled in with the real session notes — not before it actually happens.
+Tirion CLI 0.5.0.983 was installed and tried with local Ollama models
+(`qwen2.5-coder:1.5b`, `qwen2.5-coder:3b`, and `qwen3:4b`). On this small
+shared-CPU VM, those models made **zero real tool calls**: the two coder
+models emitted tool-shaped JSON as plain text, and the 4B model was too
+slow and memory-constrained. We therefore did **not** complete a real
+Tirion build session, and this project does not claim that Tirion wrote or
+modified the code. The attempt is recorded in
+[`runs/tirion-session.log`](runs/tirion-session.log).
+
+SonarQube Cloud automatic analysis is connected to this repository:
+<https://sonarcloud.io/summary/overall?id=gaofeng-nanshi_night-listing-auditor&branch=main>.
+Before the final pre-submission sync, `main` had **Quality Gate Passed**
+with **0 issues**. The gate must be checked again after the final files are
+synced; this README does not treat that later result as known in advance.
 
 ## Sample findings (from `data/listings.json`)
 

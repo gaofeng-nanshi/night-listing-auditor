@@ -2,4 +2,7 @@ node_modules/
 .omega/
 runs/state/
 runs/*.log
+!runs/night-shift.log
+!runs/pull-the-plug-demo.log
+!runs/tirion-session.log
 .env
