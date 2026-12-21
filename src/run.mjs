@@ -42,17 +42,26 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const state = loadState(stateDir);
 const resumed = state.totalAudited > 0 || state.nextIndex > 0;
 if (!state.startedAt) state.startedAt = new Date().toISOString();
+// The shift ends at a fixed wall-clock deadline (start + --hours), persisted
+// in the checkpoint: if the machine dies and the crew resumes later, the
+// deadline does not slide, so one log honestly spans the whole shift.
+if (hoursWanted && !state.deadlineAt) {
+  state.deadlineAt = new Date(
+    Date.parse(state.startedAt) + hoursWanted * 3600_000,
+  ).toISOString();
+}
 state.finishedAt = null;
 saveState(stateDir, state);
 log(`night shift ${resumed ? "RESUMED from checkpoint" : "started"} ` +
-  `(cycle=${state.cycle} nextIndex=${state.nextIndex} totalAudited=${state.totalAudited})`);
+  `(cycle=${state.cycle} nextIndex=${state.nextIndex} totalAudited=${state.totalAudited}` +
+  `${state.deadlineAt ? ` deadline=${state.deadlineAt}` : ""})`);
 
 const { harness, crew } = await startCrew({
   rootDir: path.join(root, ".omega", "night-listing-auditor"),
   log,
 });
 
-const deadline = hoursWanted ? Date.now() + hoursWanted * 3600_000 : null;
+const deadline = state.deadlineAt ? Date.parse(state.deadlineAt) : null;
 try {
   for (;;) {
     const listings = JSON.parse(fs.readFileSync(dataFile, "utf8"));
