@@ -1,0 +1,94 @@
+=== Tirion install 2026-12-20T07:38:10+00:00 ===
+
+Tirion installer
+
+Tirion: Platform: Linux x86-64
+Tirion: Install directory: /home/hatch/.local/bin
+Tirion: Previous version: not installed
+Tirion: Checking for the latest Tirion version
+Tirion: Latest version: 0.5.0.983
+Tirion: Downloading tirion-x86_64-unknown-linux-musl.tar.gz (274.5 MiB)
+Tirion: Downloaded 1.9 MiB of 274.5 MiB (0%)
+Tirion: Downloaded 25.9 MiB of 274.5 MiB (9%)
+Tirion: Downloaded 28.3 MiB of 274.5 MiB (10%)
+Tirion: Downloaded 52.4 MiB of 274.5 MiB (19%)
+Tirion: Downloaded 57.2 MiB of 274.5 MiB (20%)
+Tirion: Downloaded 81.2 MiB of 274.5 MiB (29%)
+Tirion: Downloaded 83.7 MiB of 274.5 MiB (30%)
+Tirion: Downloaded 107.7 MiB of 274.5 MiB (39%)
+Tirion: Downloaded 110.1 MiB of 274.5 MiB (40%)
+Tirion: Downloaded 134.1 MiB of 274.5 MiB (48%)
+Tirion: Downloaded 138.9 MiB of 274.5 MiB (50%)
+Tirion: Downloaded 163.0 MiB of 274.5 MiB (59%)
+Tirion: Downloaded 165.4 MiB of 274.5 MiB (60%)
+Tirion: Downloaded 189.3 MiB of 274.5 MiB (68%)
+Tirion: Downloaded 194.2 MiB of 274.5 MiB (70%)
+Tirion: Downloaded 218.2 MiB of 274.5 MiB (79%)
+Tirion: Downloaded 220.6 MiB of 274.5 MiB (80%)
+Tirion: Downloaded 244.6 MiB of 274.5 MiB (89%)
+Tirion: Downloaded 249.4 MiB of 274.5 MiB (90%)
+Tirion: Downloaded 273.5 MiB of 274.5 MiB (99%)
+Tirion: Downloaded 274.5 MiB of 274.5 MiB (100%)
+Tirion: Verified the release signature of tirion-x86_64-unknown-linux-musl.tar.gz
+Tirion: Tirion Desktop isn't installed - this session has no graphical display - to install it, run this command again from a desktop session
+Tirion: Tirion 0.5.0.983 is ready to install - nothing changed yet
+Installing Tirion 0.5.0.983 · checking the download · nothing changed yet
+* Installed Tirion 0.5.0.983
+  open a new terminal, then run `tirion`
+
+=== Tirion session 2026-12-20T08:01:54+00:00 ===
+Model: ollama/qwen2.5-coder:1.5b (local, free)
+tirion 0.5.0.983+a793bae22837
+error: cli: Build Provider profile "ollama" is not defined in the admitted settings; select an exact [provider_profiles.<name>] record or omit the override to inherit the configured route. The built-in "ollama" profile has no record here: add [provider_profiles.ollama] (setup or Config writes one), or select it for one launch with TIRION_BUILD_PROVIDER_PROFILE=ollama
+  next: run `tirion doctor` to check configuration, credentials, and sandbox
+error: other accounts can rename or replace ~/.tirion/workspaces because they can write to ~, so Tirion does not keep its files there
+  next: run `chmod go-w /home/hatch`
+error: other accounts can rename or replace ~/workspace/tools/tirion-home/workspaces because they can write to ~/workspace/tools, so Tirion does not keep its files there
+  next: run `chmod go-w /home/hatch/workspace/tools`
+tirion: session sess_cead0c25e959b49d
+
+=== Tirion build task 2026-12-20T08:06:53+00:00 ===
+Command: tirion --access workspace --prompt "<add exaggerated-claim title rule + test>" (ollama/qwen-coder-16k local)
+tirion: session sess_be36695b03f40864
+{"name": "write_file", "arguments": {
+  "path": "/tmp/tirion-home/workspaces/night-shift-71140c30c6d964b93aae36729ad6fec5/canvases_folder/<name>/index.html",
+  "content": "Your new title goes here."
+}}
+tirion: completed in 7m 37s, no tool calls, qwen-coder-16k, 7,396 input and 79 output tokens, $0.00, session sess_be36695b03f40864
+
+=== Tirion build task retry 3B 2026-12-20T08:33:34+00:00 ===
+Note: 1.5B attempt above made no tool calls; retrying with qwen2.5-coder:3b local.
+tirion: session sess_3d77b8cb0058bc64
+```json
+{"name": "read_slice", "arguments": {"path": "src/rules.mjs"}}
+{"name": "grep", "arguments": {"pattern": "auditTitle\\n\\s*if\\s*(!brandTermCheck\\s*\\(title\\))\\n\\s*\\{\\n\\s*\\s*\\}"}}
+{"name": "write_file", "arguments": {"path": "src/rules.mjs", "content": "import { f } from './utils.js';\n\nexport const auditTitle = async (title) => {\n  if (!brandTermCheck(title)) {\n    return;\n  }\n\n  if (title.toLowerCase().includes('100% original') || title.toLowerCase().includes('authentic')) {\n    f('title-exaggerated-claim', 'critical', 'Title makes an exaggerated authenticity claim.', 'Remove authenticity claims you cannot prove.');\n  }\n}\n"}}
+{"name": "read_slice", "arguments": {"path": "test/rules.test.mjs"}}
+{"name": "grep", "arguments": {"pattern": "auditTitle\\n\\s*expect\\s*\\(auditTitle\\(\\'authentic\\')\\)\\n\\s*\\.to\\.not\\.toBe\\(null\\)"}}
+{"name": "write_file", "arguments": {"path": "test/rules.test.mjs", "content": "import { auditTitle } from '../src/rules.mjs';\nimport { expect } from 'chai';\n\ndescribe('auditTitle', () => {\n  it('flags a title containing \'authentic\'', async () => {\n    const result = await auditTitle('authentic');\n    expect(result).not.toBe(null);\n  });\n});"}}
+{"name": "shell", "arguments": {"command": "npm test"}}
+```
+tirion: completed in 19m 30s, no tool calls, qwen-coder3-16k, 7,395 input and 400 output tokens, $0.00, session sess_3d77b8cb0058bc64
+
+=== Tirion build task qwen3:4b 2026-12-20T09:15:31+00:00 ===
+Local Ollama qwen3:4b (num_ctx 16384). Task: add title-exaggerated-claim rule + test, run npm test.
+tirion: session sess_b431402bd5a0b8fa
+tirion: failed after 47s, no tool calls, qwen3-16k, $0.00, session sess_b431402bd5a0b8fa
+error: provider request failed: 500 Internal Server Error: {"error":"llama-server process has terminated: exit status 1: ggml_aligned_malloc: insufficient memory (attempted to allocate 9216.00 MB)\nggml_backend_cpu_buffer_type_alloc_buffer: failed to allocate buffer of size 9663676416\nggml_backend_buft_alloc_buffer_n_default: failed to allocate CPU buffer of size 9663676416\nllama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache"} — hint: Ollama has no memory to load `qwen3-16k` with a 65,536-token window. Set a smaller Context window (`num_ctx`) for this Ollama Provider profile in /config, or stop another model with `ollama stop`.
+  next: set a smaller Context window for this Ollama Provider profile, or stop another model with `ollama stop`, then retry it in the session with `tirion --resume sess_b431402bd5a0b8fa`
+
+=== Tirion qwen3 retry ctx16384 2026-12-20T09:16:28+00:00 ===
+tirion: session sess_b915ffd0478670be
+tirion: failed after 31s, no tool calls, qwen3-16k, $0.00, session sess_b915ffd0478670be
+error: provider request failed: 500 Internal Server Error: {"error":"llama-server process has terminated: exit status 1: ggml_aligned_malloc: insufficient memory (attempted to allocate 9216.00 MB)\nggml_backend_cpu_buffer_type_alloc_buffer: failed to allocate buffer of size 9663676416\nggml_backend_buft_alloc_buffer_n_default: failed to allocate CPU buffer of size 9663676416\nllama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache"} — hint: Ollama has no memory to load `qwen3-16k` with a 65,536-token window. Set a smaller Context window (`num_ctx`) for this Ollama Provider profile in /config, or stop another model with `ollama stop`.
+  next: set a smaller Context window for this Ollama Provider profile, or stop another model with `ollama stop`, then retry it in the session with `tirion --resume sess_b915ffd0478670be`
+
+=== Tirion qwen3 num_ctx16384 2026-12-20T09:17:09+00:00 ===
+tirion: session sess_567e86fa229cabd6
+
+=== Summary 2026-12-20 ===
+Tirion 0.5.0.983 CLI installed free, no account/card needed. Local Ollama models tried:
+- qwen2.5-coder:1.5b: completed 7m37s, no tool calls (emitted fake tool JSON as text)
+- qwen2.5-coder:3b: completed 19m30s, no tool calls (same)
+- qwen3:4b: prefill 7885 tokens ~20min, generation 0.61 tok/s, stopped at 544 tokens with no tool call yet
+Local models on this shared-CPU VM are too weak/slow for Tirion tool use. Next step pending owner approval: run Tirion with DeepSeek provider (user's existing key, cost a few cents) for a real build session, or record Tirion review-only session.
